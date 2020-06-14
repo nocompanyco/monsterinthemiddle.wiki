@@ -1,7 +1,12 @@
 
 The application requires access to the network device. This normally requires elevated privileges. The quickest way to provide these privileges is to run the application as root or administrator. If executed in this manner this application will lower privileges after obtaining access to the network interface. However, a safer route is to provide the application or your user with the required permissions as described in this document.
 
-### Linux
+**Index**
+- [Linux](#linux)
+- [OSX](#osx)
+- [Windows](#windows)
+
+## Linux
 
 To run _electronjs_ application with elevated privileges:
 ```
@@ -16,7 +21,7 @@ Use `setcap` to change application privileges. For nodejs without electron it is
 
 Further details: setcap elevates permissions of the binary but restricts the ways in which additional library code can be loaded. As a result LD_LIBRARY_PATH does not work as expected and electronjs is unable to find certain libraries it needs. To resolve this we can add the library path to the system ld.so config. (Additionalk discussion: https://github.com/atom/electron/issues/4583
 
-### OSX
+## OSX
 
 You can change the permissions on the network device and then run the app (double click) as your own user.
 
@@ -59,7 +64,7 @@ cat <<EOF > /Library/StartupItems/ChmodBPF/StartupParameters.plist
 EOF
 ```
 
-# Windows
+## Windows
 
 On windows with Winpcap/Npcap or Wireshark installed the default is to allow all users to access the network monitoring capabilities. If NPcap is installed (comes as part of most recent wireshark installation or can be downloaded and installed seperately) and is configured during installation to restrict access to administrator users only you need to execute this application as Administrator or reinstall Npcap and change the configuration to allow all users to access network monitoring.
 
