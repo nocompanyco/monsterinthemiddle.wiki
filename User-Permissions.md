@@ -64,4 +64,7 @@ EOF
 
 On windows with Winpcap/Npcap or Wireshark installed the default is to allow all users to access the network monitoring capabilities. If NPcap is installed (comes as part of most recent wireshark installation or can be downloaded and installed seperately) and is configured during installation to restrict access to administrator users only you need to execute this application as Administrator or reinstall Npcap and change the configuration to allow all users to access network monitoring.
 
-To run application with administrator privileges: `powershell.exe Start-Process -FilePath <executable> WindowStyle hidden -Verb runAs`
+To run application with administrator privileges: 
+```
+powershell.exe Start-Process -FilePath <executable> WindowStyle hidden -Verb runAs
+```
