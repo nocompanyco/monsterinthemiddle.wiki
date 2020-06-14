@@ -1,8 +1,11 @@
-The application requires access to the network device. This normally requires root permission. So the easiest way to run it is to execute as root. When doing this the app will lower it's priviledges once the network capture part of the code is running. However, there are other ways of providing permission to only the network interface without root though they are not strait forward.
+
+The application requires access to the network device. This normally requires elevated privileges. The quickest way to provide these privileges is to run the application as root or administrator. If executed in this manner this application will lower privileges after obtaining access to the network interface. However, a safer route is to provide the application or your user with the required permissions as described in this document.
 
 ### Linux
 
-It's a gui app but because setcap on Linux appears to destroy the electron.js enviornment (https://github.com/atom/electron/issues/4583) you will need to run as root. Unzip and then execute:
+Use `setcap` to change application privileges. For nodejs it is enough to change the permissions on the global nodejs binary. For electron two steps are required:
+
+Further details: setcap elevates permissions of the binary but restricts the ways in which additional library code can be loaded. As a result LD_LIBRARY_PATH does not work as expected and electronjs is unable to find certain libraries it needs. To resolve this we can add the library path to the system ld.so config. (Additionalk discussion: https://github.com/atom/electron/issues/4583
 
 ### OSX
 
@@ -47,3 +50,8 @@ cat <<EOF > /Library/StartupItems/ChmodBPF/StartupParameters.plist
 EOF
 ```
 
+# Windows
+
+On windows with Winpcap/Npcap or Wireshark installed the default is to allow all users to access the network monitoring capabilities. If NPcap is installed (comes as part of most recent wireshark installation or can be downloaded and installed seperately) and is configured during installation to restrict access to administrator users only you need to execute this application as Administrator or reinstall Npcap and change the configuration to allow all users to access network monitoring.
+
+To run application with administrator privileges: `powershell.exe Start-Process -FilePath <executable> WindowStyle hidden -Verb runAs`
