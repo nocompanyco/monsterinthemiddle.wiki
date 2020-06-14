@@ -3,6 +3,13 @@ The application requires access to the network device. This normally requires el
 
 ### Linux
 
+To run electron application with elevated privileges:
+```
+sudo setcap cap_net_raw,cap_net_admin=eip /home/user/work/counterpart/monsterinthemiddle-git/node_modules/electron/dist/electron
+echo '/home/user/work/counterpart/monsterinthemiddle-git/node_modules/electron/dist' | sudo tee /etc/ld.so.conf.d/monsterinthemiddle.conf
+sudo ldconfg
+```
+
 Use `setcap` to change application privileges. For nodejs it is enough to change the permissions on the global nodejs binary. For electron two steps are required:
 
 Further details: setcap elevates permissions of the binary but restricts the ways in which additional library code can be loaded. As a result LD_LIBRARY_PATH does not work as expected and electronjs is unable to find certain libraries it needs. To resolve this we can add the library path to the system ld.so config. (Additionalk discussion: https://github.com/atom/electron/issues/4583
