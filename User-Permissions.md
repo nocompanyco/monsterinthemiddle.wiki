@@ -26,7 +26,7 @@ Further details: setcap elevates permissions of the binary but restricts the way
 You can change the permissions on the network device and then run the app (double click) as your own user.
 
 ```
-sudo chgrp admin /dev/bpf*
+sudo chgrp staff /dev/bpf*
 sudo chmod g+rw /dev/bpf*
 ```
 
