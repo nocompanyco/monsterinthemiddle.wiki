@@ -23,14 +23,14 @@ Further details: setcap elevates permissions of the binary but restricts the way
 
 ## OSX
 
-You can change the permissions on the network device and then run the app (double click) as your own user.
+You can change the permissions on the network device and then run the app (double click) as your own user:
 
 ```
 sudo chgrp staff /dev/bpf*
 sudo chmod g+rw /dev/bpf*
 ```
 
-To make this permanent across system reboot run the following commands to create startup items in ``/Library/StartupItems/``:
+After each system reboot OSX will revert the permissions back to the original so this modification must be made before executing Monster in the Middle. To make the permission change permanent across system reboot run the following commands to create startup items in ``/Library/StartupItems/``:
 
 ```
 sudo su
