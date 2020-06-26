@@ -14,7 +14,7 @@ sudo setcap cap_net_raw,cap_net_admin=eip \
   `pwd`/monsterinthemiddle-{VERSION}-linux-x64/monsterinthemiddle
 echo "`pwd`/monsterinthemiddle-{VERSION}-linux-x64/' \ 
   | sudo tee /etc/ld.so.conf.d/monsterinthemiddle.conf
-sudo ldconfg
+sudo ldconfig
 ```
 
 Use `setcap` to change application privileges. For nodejs without electron it is enough to change the permissions on the global nodejs binary. When testing electron from the non-packaged repository the `node_modules/electron/dist/electron` should be used with setcap and the directory where libffmpeg.so is found used for ld.so.conf.
