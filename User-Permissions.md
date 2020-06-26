@@ -11,8 +11,8 @@ The application requires access to the network device. This normally requires el
 To run _electronjs_ application with elevated privileges:
 ```
 sudo setcap cap_net_raw,cap_net_admin=eip \
-  monsterinthemiddle-{VERSION}-linux-x64/monsterinthemiddle
-echo "monsterinthemiddle-{VERSION}-linux-x64/' \ 
+  `pwd`/monsterinthemiddle-{VERSION}-linux-x64/monsterinthemiddle
+echo "`pwd`/monsterinthemiddle-{VERSION}-linux-x64/' \ 
   | sudo tee /etc/ld.so.conf.d/monsterinthemiddle.conf
 sudo ldconfg
 ```
